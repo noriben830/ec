@@ -1,0 +1,204 @@
+@charset "UTF-8";
+/* 共通 */
+html{
+    font-size: 100%;
+}
+body{
+    color: #333;
+    font-size: 0.75rem;
+    font-family: "Raleway", sans-serif;
+}
+img{
+    max-width: 100%;
+}
+li{
+    list-style: none;
+}
+a{
+    color: #333;
+    text-decoration: none;
+}
+table {
+  border-collapse: collapse; /* 隣り合う枠線を1本にする */
+  border-spacing: 0; /* セルとセルの間隔 */
+}
+.site-title{
+    width: 109px;
+    line-height: 1px;
+    margin: 0 auto 36px auto;
+}
+.site-title a{
+    display: block;
+}
+.wrapper{
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* header */
+#header{
+    max-width: 1000px;
+    padding: 46px 0 26px 0;
+    margin: 0 auto 50px auto;
+    border-bottom: 1px solid #c3c3c3;
+}
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+nav .menu,
+nav .login{
+    display: flex;
+    align-items: center;
+}
+nav .menu li{
+    margin-right: 14px;
+}
+nav .login li{
+    margin-left: 14px;
+}
+
+/* item */
+#item{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 100px;
+}
+#item .item-image{
+    max-width: 400px;
+    flex-shrink: 0; /*画像の縮小防止*/
+    margin-right: 60px;
+}
+#item .item-info p{
+    margin-bottom: 30px;
+    line-height: 1.9;
+}
+#item .item-info .item-title{
+    height: 60px;
+    /*「display: flex;」と「align-items: center;」で、高さを中央にそろえる */
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: bold;
+    border-top: #c3c3c3 1px solid;
+    border-bottom: #c3c3c3 1px solid;
+    margin-bottom: 20px;
+}
+#item .item-info .order-table{
+    width: 100%;
+    margin-bottom: 20px;
+}
+#item .item-info .order-table .color,
+#item .item-info .order-table .size{
+    width: 20%;
+}
+#item .item-info .order-table .quantity{
+    width: 60%;
+}
+/*
+外枠なしのテーブル
+１．tdの上線を設定
+*/
+#item .item-info .order-table td{
+    border-top: solid 1px #c3c3c3;
+}
+/*
+外枠なしのテーブル
+２．th、tdの右線を設定
+*/
+#item .item-info .order-table th,
+#item .item-info .order-table td{
+    font-weight: normal;
+    padding: 10px;
+    border-right: solid 1px #c3c3c3;
+    text-align: center;
+}
+/*
+外枠なしのテーブル
+３．th、tdの最後だけ右線を消す
+*/
+#item .item-info .order-table th:last-child,
+#item .item-info .order-table td:last-child{
+    border-right: none;
+}
+/*
+-moz-appearance: menulist;
+-webkit-appearance: menulist;
+セレクトボックスに右端の矢印を表示
+*/
+#item .item-info .order-table select{
+    width: 100%;
+    border: solid 1px #c3c3c3;
+    padding: 0 10px;
+    appearance: menulist;
+    -moz-appearance: menulist;
+    -webkit-appearance: menulist;
+}
+#item .item-info .cart-btn{
+    width: 100%;
+    background-color: #4b4b4b;
+    color: #fff;
+    display: block;
+    line-height: 1;
+    padding: 18px 0;
+    margin-bottom: 30px;
+    text-align: center;
+}
+#item .item-info .size-table{
+    width: 100%;
+}
+#item .item-info .size-table .size{
+    width: 16%;
+}
+#item .item-info .size-table .chest,
+#item .item-info .size-table .weist,
+#item .item-info .size-table .height{
+    width: 28%;
+}
+#item .item-info .size-table th{
+    background-color: #ecebeb;
+}
+/*
+外枠ありのレイアウト
+２．th、tdに枠線を設定
+*/
+#item .item-info .size-table th,
+#item .item-info .size-table td{
+    font-weight: normal;
+    padding: 10px;
+    border: solid 1px #c3c3c3;
+    text-align: center;
+}
+
+/* footer */
+#footer{
+    padding: 10px 0;
+}
+#footer .copyright{
+    text-align: center;
+    font-size: 0.625rem;
+}
+
+/* レスポンシブ */
+@media screen and (max-width: 896px){
+    #header{
+        margin-bottom: 0;
+        border-bottom: none;
+        padding: 36px 16px 16px 16px;
+    }
+    nav{
+        overflow-x: scroll; /* 横スクロール */
+    }
+    #item{
+        flex-direction: column;
+    }
+    #item .item-image{
+        max-width: 100%;
+        margin: 0 0 10px 0;
+    }
+    
+    #item .item-info{
+        padding: 0 16px;
+    }
+}
